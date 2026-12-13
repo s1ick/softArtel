@@ -28,7 +28,4 @@ export class ProgressPageComponent {
       : null;
   }
 
-  getStateTemplate(state: string) {
-    return this.taskService.getStateTemplate(state);
-  }
 }

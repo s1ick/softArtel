@@ -39,9 +39,6 @@ export class AgreedComponent implements AfterViewInit {
     return this.tasks.slice(0, this.maxVisibleTasks);
   }
 
-  getStateTemplate(state: string) {
-    return this.taskService.getStateTemplate(state);
-  }
 
   togglePanel() {
     this.isExpanded = !this.isExpanded;

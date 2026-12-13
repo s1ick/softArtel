@@ -64,7 +64,8 @@
       <div class="task-footer-ls__icon">
         @if (taskData.stateIcon) {
         <ng-container
-          [ngTemplateOutlet]="getStateTemplate(taskData.stateIcon)"
+          [ngTemplateOutlet]="stateIcon"
+          [ngTemplateOutletContext]="{ state: taskData.stateIcon }"
         ></ng-container>
         }
       </div>

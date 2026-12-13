@@ -1,15 +1,5 @@
-import {
-  Component,
-  Input,
-  TemplateRef,
-  ViewChild,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  SimpleChanges,
-  OnChanges,
-} from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TaskService } from '@app/services/task.service';
 import { Task } from '@models/task.model';
 
 @Component({
@@ -20,28 +10,11 @@ import { Task } from '@models/task.model';
   styleUrls: ['./task.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TaskComponent implements OnChanges {
+export class TaskComponent {
   protected readonly pathImages = 'assets/images/';
   readonly buttonTypes = ['red', 'blue', 'green'] as const;
 
   @Input({ required: true }) taskData!: Task;
-  @ViewChild('coordination') coordinationTemplate!: TemplateRef<any>;
-  @ViewChild('execution') executionTemplate!: TemplateRef<any>;
-  @ViewChild('review') reviewTemplate!: TemplateRef<any>;
-  @ViewChild('deployment') deploymentTemplate!: TemplateRef<any>;
-  @ViewChild('test') testTemplate!: TemplateRef<any>;
-  @ViewChild('done') doneTemplate!: TemplateRef<any>;
-
-  constructor(
-    private taskService: TaskService,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['taskData']) {
-      this.cdr.markForCheck();
-    }
-  }
 
   get productIconPath(): string {
     return this.taskData?.productIcon
@@ -88,9 +61,6 @@ export class TaskComponent implements OnChanges {
     }
   }
 
-  getStateTemplate(state: string): TemplateRef<any> {
-    return this.taskService.getStateTemplate(state);
-  }
   getProductIconPath(icon: string | number | undefined): string {
     if (icon === undefined || icon === null) return '';
     return `${this.pathImages}icons/filters/products/${icon.toString()}.svg`;
