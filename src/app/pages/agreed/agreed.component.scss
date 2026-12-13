@@ -1,5 +1,9 @@
-
 @use "expansion-panel";
-.scroll {
-  overflow: scroll;
+
+.expansion-panel__header {
+  background: transparent;
+  border: none;
+  &:focus-visible { outline: 2px solid currentColor; }
 }
+.expansion-panel__content { max-height: none; }
+.expansion-panel__content[hidden] { display: none; }

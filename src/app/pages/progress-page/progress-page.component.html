@@ -1,17 +1,17 @@
 <ng-scrollbar class="scroll">
   <div class="in-work">
     <div class="in-work__title">В работе:</div>
-    @if (inProgressTask; as task) {
+    @for (task of queue.active(); track task.id) {
     <app-task [taskData]="task"></app-task>
-    } @else {
+    } @empty {
     <div class="no-task-message">Нет задач в работе</div>
     }
   </div>
 
   <div class="in-pause">
-    <div class="in-pause__title">На паузе: {{ tasks.length }}</div>
+    <div class="in-pause__title">На паузе: {{ queue.paused().length }}</div>
 
-    @for (task of tasks; track task.id) {
+    @for (task of queue.paused(); track task.id) {
     <app-task [taskData]="task"></app-task>
     } @empty {
     <div class="no-task-message">Нет задач на паузе</div>

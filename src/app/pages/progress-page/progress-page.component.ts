@@ -2,7 +2,6 @@ import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TaskService } from '@services/task.service';
 import { CommonModule } from '@angular/common';
 import { NgScrollbarModule } from 'ngx-scrollbar';
-import { Task } from '@models/task.model';
 import { TaskComponent } from '@components/task/task.component';
 
 @Component({
@@ -14,18 +13,5 @@ import { TaskComponent } from '@components/task/task.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProgressPageComponent {
-  protected readonly taskService = inject(TaskService);
-  protected readonly pathImages = 'assets/images/';
-  protected readonly TASK_INDEX_IN_PROGRESS = 2; 
-
-  get tasks(): Task[] {
-    return this.taskService.tasks;
-  }
-
-  get inProgressTask(): Task | null {
-    return this.tasks.length > this.TASK_INDEX_IN_PROGRESS 
-      ? this.tasks[this.TASK_INDEX_IN_PROGRESS]
-      : null;
-  }
-
+  protected readonly queue = inject(TaskService);
 }

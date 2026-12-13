@@ -1,58 +1,35 @@
 <div class="sidebar">
-  <div class="sidebar__date">
-    {{ today | date : "EEEE, d MMMM" | titlecase }}
-  </div>
+  <div class="sidebar__date">{{ today | date : 'EEEE, d MMMM' | titlecase }}</div>
   <div class="sidebar__group-btn">
     <div class="sidebar-group-btn__filter products">
-      <mat-form-field
-        appearance="outline"
-        class="custom-select"
-        floatLabel="auto"
-      >
-        <mat-label>Все продукты</mat-label>
-        <mat-select
-          disableOptionCentering
-          [disableRipple]="true"
-          panelClass="custom-dropdown"
-          [(value)]="selectedProduct"
-        >
-          <mat-option *ngFor="let product of products" [value]="product.value">
-            <img
-              [src]="
-                'assets/images/icons/filters/products/' + product.icon + '.svg'
-              "
-              [alt]="product.icon"
-              class="dropdown-icon"
-            />
-            {{ product.viewValue }}
-          </mat-option>
+      <mat-form-field appearance="outline" class="custom-select">
+        <mat-label>Продукт</mat-label>
+        <mat-select panelClass="custom-dropdown" [value]="filters.product()"
+                    (valueChange)="filters.product.set($event)">
+          <mat-option value="">Все продукты</mat-option>
+          @for (product of filters.products(); track product.name) {
+            <mat-option [value]="product.name">
+              <img [src]="'assets/images/icons/filters/products/' + product.icon + '.svg'"
+                   alt="" class="dropdown-icon" />
+              {{ product.name }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>
-
     <div class="sidebar-group-btn__filter category">
-      <mat-form-field
-        appearance="outline"
-        class="custom-select"
-        floatLabel="auto"
-      >
-        <mat-label>Все задачи</mat-label>
-        <mat-select
-          disableOptionCentering
-          [disableRipple]="true"
-          panelClass="custom-dropdown"
-          [(value)]="selectedTask"
-        >
-          <mat-option *ngFor="let task of tasks" [value]="task.value">
-            <img
-              [src]="
-                'assets/images/icons/filters/category/' + task.icon + '.svg'
-              "
-              [alt]="task.icon"
-              class="dropdown-icon"
-            />
-            {{ task.viewValue }}
-          </mat-option>
+      <mat-form-field appearance="outline" class="custom-select">
+        <mat-label>Тип задачи</mat-label>
+        <mat-select panelClass="custom-dropdown" [value]="filters.category()"
+                    (valueChange)="filters.category.set($event)">
+          <mat-option value="">Все задачи</mat-option>
+          @for (category of filters.categories(); track category) {
+            <mat-option [value]="category">
+              <img [src]="'assets/images/icons/icon-types/' + category + '.svg'"
+                   alt="" class="dropdown-icon" />
+              {{ names[category] || category }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>

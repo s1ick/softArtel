@@ -3,7 +3,7 @@
     <div class="task-path__product task-path-product">
       <div class="task-path-product__icon">
         <img
-          [src]="getProductIconPath(taskData.productIcon)"
+          [src]="pathImages + 'icons/filters/products/' + taskData.productIcon + '.svg'"
           [alt]="taskData.textProductIcon || 'product'"
         />
       </div>
@@ -82,7 +82,7 @@
     </div>
   </div>
   <div class="task__group-btn">
-    @for (btnType of ['red', 'blue', 'green']; track $index) {
+    @for (btnType of buttonTypes; track $index) {
     <ng-container
       [ngTemplateOutlet]="switchBtn"
       [ngTemplateOutletContext]="{ class: btnType }"
