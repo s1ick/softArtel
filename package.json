@@ -28,7 +28,7 @@
   "devDependencies": {
     "@angular/cli": "^21.2.33",
     "@angular/compiler-cli": "^21.2.27",
-    "@types/node": "^18.19.86",
+    "@types/node": "^26.6.12",
     "typescript": "~5.9.3",
     "@angular/build": "^21.2.33",
     "playwright": "1.66.0"
