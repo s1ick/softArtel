@@ -60,8 +60,9 @@ async function check(p) {
   await p.waitForTimeout(400);
   assert.equal(await tasks.count(), 10);
   await q('.expansion-panel__header').click();
-  assert.ok(await tasks.first().isHidden());
+  await tasks.first().waitFor({ state: "hidden" });
   await q('.expansion-panel__header').click();
+  await tasks.first().waitFor({ state: "visible" });
   assert.equal(await q('.in-work app-task').count(), 1);
   assert.equal(await q('.in-pause app-task').count(), 7);
   await p.setViewportSize({ width: 375, height: 790 });
